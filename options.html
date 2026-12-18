@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Highlight Saver settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <h1>Highlight Saver settings</h1>
+    <p class="intro">
+      API keys, provider and models are read from the <code>.env</code> file in the extension folder.
+      Edit that file to change them, then reload this page. Nothing is typed or stored here.
+    </p>
+
+    <fieldset>
+      <legend>From .env</legend>
+      <p id="env-error" class="err" hidden></p>
+      <table class="env">
+        <tbody id="env-rows"></tbody>
+      </table>
+    </fieldset>
+
+    <fieldset>
+      <legend>Test</legend>
+      <p class="hint">Each test sends one built-in sample sentence (none of your highlights).</p>
+      <div class="buttons">
+        <button type="button" id="test-gemini">Test Gemini</button>
+        <button type="button" id="test-groq">Test Groq</button>
+      </div>
+      <p id="status-gemini" class="status" role="status"></p>
+      <p id="status-groq" class="status" role="status"></p>
+    </fieldset>
+
+    <label class="check">
+      <input id="autoEnrich" type="checkbox" />
+      Write a one-line summary and tags when I save a highlight
+    </label>
+
+    <p class="fine">
+      .env keys: <code>GEMINI_API_KEY</code>, <code>GROQ_API_KEY</code>, optional
+      <code>LLM_PROVIDER</code> (gemini or groq, default gemini), <code>GEMINI_MODEL</code>, <code>GROQ_MODEL</code>.
+      The file is gitignored; don't share the extension folder with it inside.
+    </p>
+  </main>
+  <script src="llm.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

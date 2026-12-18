@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Highlight Saver</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Highlight Saver</h1>
+    <span class="header-right">
+      <span id="count"></span>
+      <button id="settings" class="link" title="AI settings (keys come from .env)">Settings</button>
+    </span>
+  </header>
+
+  <section class="ask">
+    <form id="ask-form">
+      <input id="ask-input" type="text" placeholder="Ask your highlights…" autocomplete="off" aria-label="Ask your highlights" />
+      <button id="ask-btn" type="submit">Ask</button>
+    </form>
+    <div id="ask-panel" class="ask-panel" hidden>
+      <div class="ask-head">
+        <span id="ask-status" role="status"></span>
+        <button id="ask-close" class="link" title="Close answer" aria-label="Close answer">✕</button>
+      </div>
+      <div id="ask-answer" class="ask-answer" aria-live="polite"></div>
+      <ol id="ask-sources" class="ask-sources"></ol>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search text, title, site, note or tag…" />
+    <button id="export" title="Download all highlights as Markdown">Export</button>
+  </div>
+
+  <ul id="list"></ul>
+
+  <div id="empty" class="empty" hidden>
+    <p>No highlights yet.</p>
+    <p>Select text on any page, right-click and choose<br /><strong>Save highlight to Highlight Saver</strong>.</p>
+  </div>
+
+  <footer>
+    <span>Shortcut: Alt+Shift+S (on YouTube: saves the moment)</span>
+    <button id="clear" class="link danger">Delete all</button>
+  </footer>
+
+  <script src="llm.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
